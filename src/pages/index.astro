@@ -1,11 +1,9 @@
 ---
-const posts = [
-	{
-		date: '2026-08-10',
-		title: '你好，世界',
-		excerpt: '这是我的第一篇文章。这里会记录技术、思考，以及正在学习的新东西。',
-	},
-];
+import { getCollection } from 'astro:content';
+
+const posts = (await getCollection('blog')).sort(
+	(a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
 ---
 
 <html lang="zh-CN">
@@ -48,10 +46,12 @@ const posts = [
 		<main class="container">
 			<h2 class="section-title">最新文章</h2>
 			{posts.map((post) => (
-				<a class="post" href="#">
-					<time datetime={post.date}>{post.date}</time>
-					<h3>{post.title}</h3>
-					<p class="excerpt">{post.excerpt}</p>
+				<a class="post" href={`/blog/${post.id}/`}>
+					<time datetime={post.data.pubDate.toISOString()}>
+						{post.data.pubDate.toLocaleDateString('zh-CN')}
+					</time>
+					<h3>{post.data.title}</h3>
+					<p class="excerpt">{post.data.description}</p>
 				</a>
 			))}
 		</main>

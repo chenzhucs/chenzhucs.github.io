@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 728" role="img" aria-label="研究者、数据管线、训练程序、GPU集群和评测器之间的八步训练反馈循环">
+<style>
+  .bg { fill: #EFEFF2; }
+  .pbox { fill: #F7F7F8; stroke: rgba(23,23,23,.12); }
+  .p.focus .pbox { stroke: #4B3FE3; stroke-width: 1.5; }
+  .pt { fill: #171717; font: 500 14px/20px "SF Pro Text","PingFang SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .ps { fill: #52525B; font: 400 12px/18px "SF Pro Text","PingFang SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .p.focus .pt { fill: #1A1759; }
+  .p.focus .ps { fill: #4B3FE3; }
+  .life { fill: none; stroke: rgba(23,23,23,.12); stroke-width: 1.2; stroke-dasharray: 5 7; }
+  .msg { fill: none; stroke: #52525B; stroke-width: 1.5; stroke-linecap: round; }
+  .msg.return { stroke-dasharray: 7 6; }
+  .msg.focus { stroke: #4B3FE3; stroke-width: 1.8; }
+  .arrow { fill: #52525B; }
+  .arrow.focus { fill: #4B3FE3; }
+  .lab { fill: #F7F7F8; stroke: rgba(23,23,23,.12); }
+  .lab.focus { fill: #F2F7FF; stroke: #4B3FE3; }
+  .lt { fill: #171717; font: 500 12px/18px "SF Pro Text","PingFang SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  .lt.focus { fill: #1A1759; }
+  .phase { fill: #F7F7F8; stroke: rgba(23,23,23,.12); }
+  .phaset { fill: #52525B; font: 500 12px/18px "SF Pro Text","PingFang SC",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+</style>
+<rect class="bg" x="0" y="0" width="720" height="728" rx="8"/>
+<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow" d="M1 1 L7 4 L1 7 Z"/></marker><marker id="af" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto"><path class="arrow focus" d="M1 1 L7 4 L1 7 Z"/></marker></defs>
+<rect class="phase" x="40" y="18" width="130" height="26" rx="13"/><text class="phaset" x="105" y="36" text-anchor="middle">一次实验迭代</text><rect class="phase" x="534" y="18" width="146" height="26" rx="13"/><text class="phaset" x="607" y="36" text-anchor="middle">固定资源预算</text>
+<g class="p" transform="translate(18 58)"><rect class="pbox" width="120" height="54" rx="8"/><text class="pt" x="60" y="23" text-anchor="middle">研究者</text><text class="ps" x="60" y="42" text-anchor="middle">选择实验</text></g><g class="p" transform="translate(155 58)"><rect class="pbox" width="120" height="54" rx="8"/><text class="pt" x="60" y="23" text-anchor="middle">数据管线</text><text class="ps" x="60" y="42" text-anchor="middle">清洗与分词</text></g><g class="p focus" transform="translate(292 58)"><rect class="pbox" width="120" height="54" rx="8"/><text class="pt" x="60" y="23" text-anchor="middle">训练程序</text><text class="ps" x="60" y="42" text-anchor="middle">算法效率</text></g><g class="p" transform="translate(429 58)"><rect class="pbox" width="120" height="54" rx="8"/><text class="pt" x="60" y="23" text-anchor="middle">GPU 集群</text><text class="ps" x="60" y="42" text-anchor="middle">算力与显存</text></g><g class="p" transform="translate(566 58)"><rect class="pbox" width="120" height="54" rx="8"/><text class="pt" x="60" y="23" text-anchor="middle">评测器</text><text class="ps" x="60" y="42" text-anchor="middle">损失与能力</text></g>
+<path class="life" d="M78 118 V688"/><path class="life" d="M215 118 V688"/><path class="life" d="M352 118 V688"/><path class="life" d="M489 118 V688"/><path class="life" d="M626 118 V688"/>
+<path class="msg" d="M84 160 H209" marker-end="url(#a)"/><rect class="lab" x="108" y="148" width="78" height="24" rx="8"/><text class="lt" x="147" y="165" text-anchor="middle">准备语料</text>
+<path class="msg" d="M221 232 H346" marker-end="url(#a)"/><rect class="lab" x="242" y="220" width="84" height="24" rx="8"/><text class="lt" x="284" y="237" text-anchor="middle">发送 token</text>
+<path class="msg" d="M358 304 H483" marker-end="url(#a)"/><rect class="lab" x="374" y="292" width="94" height="24" rx="8"/><text class="lt" x="421" y="309" text-anchor="middle">前向与反向</text>
+<path class="msg return" d="M483 376 H358" marker-end="url(#a)"/><rect class="lab" x="371" y="364" width="100" height="24" rx="8"/><text class="lt" x="421" y="381" text-anchor="middle">梯度与指标</text>
+<path class="msg" d="M358 448 H620" marker-end="url(#a)"/><rect class="lab" x="444" y="436" width="92" height="24" rx="8"/><text class="lt" x="490" y="453" text-anchor="middle">提交检查点</text>
+<path class="msg return" d="M620 520 H84" marker-end="url(#a)"/><rect class="lab" x="302" y="508" width="100" height="24" rx="8"/><text class="lt" x="352" y="525" text-anchor="middle">返回模型效果</text>
+<path class="msg focus" d="M84 592 H346" marker-end="url(#af)"/><rect class="lab focus" x="168" y="580" width="96" height="24" rx="8"/><text class="lt focus" x="216" y="597" text-anchor="middle">改进训练配方</text>
+<path class="msg focus" d="M358 664 H483" marker-end="url(#af)"/><rect class="lab focus" x="373" y="652" width="96" height="24" rx="8"/><text class="lt focus" x="421" y="669" text-anchor="middle">同预算再训练</text></svg>
