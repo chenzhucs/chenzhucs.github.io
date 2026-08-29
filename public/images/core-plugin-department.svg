@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760" role="img" aria-labelledby="title desc">
+  <title id="title">Cordis 插件架构的部门比喻</title>
+  <desc id="desc">根 Context 为多个 Plugin 派生子 Context，inject 控制插件激活，Plugin 通过 Events 通信，并在退出时 dispose 副作用。</desc>
+  <defs>
+    <marker id="arrow-gray" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7 Z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-purple" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto">
+      <path d="M1 1 L7 4 L1 7 Z" fill="#4f46e5"/>
+    </marker>
+    <style>
+      .boundary { fill: #f8fafc; stroke: #cbd5e1; stroke-width: 2; stroke-dasharray: 9 8; }
+      .node { fill: #ffffff; stroke: #cbd5e1; stroke-width: 2; }
+      .focus { fill: #eef2ff; stroke: #4f46e5; stroke-width: 3; }
+      .event { fill: #f0fdfa; stroke: #0f766e; stroke-width: 2; }
+      .title { fill: #0f172a; font: 600 24px Inter, "PingFang SC", sans-serif; }
+      .label { fill: #1e293b; font: 600 20px Inter, "PingFang SC", sans-serif; }
+      .focus-label { fill: #312e81; font: 600 20px Inter, "PingFang SC", sans-serif; }
+      .meta { fill: #64748b; font: 16px Inter, "PingFang SC", sans-serif; }
+      .focus-meta { fill: #4f46e5; font: 16px Inter, "PingFang SC", sans-serif; }
+      .event-label { fill: #115e59; font: 600 19px Inter, "PingFang SC", sans-serif; }
+      .route { fill: none; stroke: #4f46e5; stroke-width: 2.5; stroke-linecap: round; marker-end: url(#arrow-purple); }
+      .message { fill: none; stroke: #64748b; stroke-width: 2; stroke-linecap: round; marker-end: url(#arrow-gray); }
+      .step-line { stroke: #cbd5e1; stroke-width: 3; }
+      .step { fill: #4f46e5; }
+    </style>
+  </defs>
+
+  <text class="title" x="500" y="42" text-anchor="middle">Cordis：可插拔的组织机制</text>
+  <rect class="boundary" x="50" y="68" width="900" height="642" rx="18"/>
+  <text class="meta" x="78" y="104">Root Context / 部门工作域</text>
+
+  <rect class="focus" x="350" y="118" width="300" height="92" rx="12"/>
+  <text class="focus-label" x="500" y="157" text-anchor="middle">Services / 公共能力</text>
+  <text class="focus-meta" x="500" y="184" text-anchor="middle">通过 Context 按作用域访问</text>
+
+  <path class="route" d="M420 210 C370 245 265 250 220 294"/>
+  <path class="route" d="M500 210 V294"/>
+  <path class="route" d="M580 210 C630 245 735 250 780 294"/>
+  <rect class="node" x="448" y="238" width="104" height="36" rx="10"/>
+  <text class="focus-meta" x="500" y="262" text-anchor="middle">inject 依赖</text>
+
+  <rect class="node" x="100" y="300" width="240" height="104" rx="12"/>
+  <text class="label" x="220" y="344" text-anchor="middle">Plugin A</text>
+  <text class="meta" x="220" y="375" text-anchor="middle">子 Context / 团队工作区</text>
+
+  <rect class="node" x="380" y="300" width="240" height="104" rx="12"/>
+  <text class="label" x="500" y="344" text-anchor="middle">Plugin B</text>
+  <text class="meta" x="500" y="375" text-anchor="middle">子 Context / 团队工作区</text>
+
+  <rect class="node" x="660" y="300" width="240" height="104" rx="12"/>
+  <text class="label" x="780" y="344" text-anchor="middle">Plugin C</text>
+  <text class="meta" x="780" y="375" text-anchor="middle">子 Context / 团队工作区</text>
+
+  <path class="message" d="M220 404 V452"/>
+  <path class="message" d="M500 404 V452"/>
+  <path class="message" d="M780 404 V452"/>
+
+  <rect class="event" x="130" y="458" width="740" height="82" rx="12"/>
+  <text class="event-label" x="500" y="492" text-anchor="middle">Events / 正式消息通道</text>
+  <text class="meta" x="500" y="519" text-anchor="middle">团队通过 Context 发布和订阅事件，不直接持有彼此</text>
+
+  <path class="message" d="M500 540 V574"/>
+  <rect class="node" x="180" y="580" width="640" height="92" rx="12"/>
+  <text class="meta" x="214" y="613">子 Context 生命周期</text>
+  <line class="step-line" x1="405" y1="625" x2="700" y2="625"/>
+  <circle class="step" cx="405" cy="625" r="7"/>
+  <circle class="step" cx="552" cy="625" r="7"/>
+  <circle class="step" cx="700" cy="625" r="7"/>
+  <text class="meta" x="405" y="654" text-anchor="middle">等待 inject</text>
+  <text class="meta" x="552" y="654" text-anchor="middle">Plugin 激活</text>
+  <text class="focus-meta" x="700" y="654" text-anchor="middle">dispose 清场</text>
+</svg>
